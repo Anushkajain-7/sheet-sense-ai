@@ -1,0 +1,16 @@
+# secrets
+.env
+credentials/
+*.json
+
+# python
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# mac
+.DS_Store
+
+# charts
+app/static/charts/

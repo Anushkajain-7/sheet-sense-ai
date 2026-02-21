@@ -1,0 +1,71 @@
+{% extends "base.html" %}
+{% block title %}Chat — SheetPulse AI{% endblock %}
+{% block page_title %}<i class="bi bi-chat-dots"></i> Chat with Your Sheet{% endblock %}
+
+{% block content %}
+<div class="row g-4">
+
+    <!-- ── Chat Window ────────────────────────────────────────────────── -->
+    <div class="col-lg-8">
+        <div class="glass-card chat-card">
+            <div class="chat-messages" id="chatMessages">
+                <div class="chat-bubble bot">
+                    <div class="bubble-avatar"><i class="bi bi-robot"></i></div>
+                    <div class="bubble-content">
+                        <p>Hi! I'm SheetPulse AI. Ask me anything about your data — e.g.:</p>
+                        <ul class="mb-0">
+                            <li>"How many nulls in each column?"</li>
+                            <li>"Top 5 categories by count"</li>
+                            <li>"Show me the stats for Sales"</li>
+                            <li>"Are there any outliers?"</li>
+                            <li>"Suggest cleaning steps"</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <div class="chat-input-area">
+                <input type="text" class="form-control" id="chatInput" placeholder="Ask a question about your data…"
+                    onkeydown="if(event.key==='Enter') sendChat()">
+                <button class="btn btn-pulse" onclick="sendChat()">
+                    <i class="bi bi-send"></i>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ── Quick Actions ──────────────────────────────────────────────── -->
+    <div class="col-lg-4">
+        <div class="glass-card">
+            <h5 class="card-heading"><i class="bi bi-lightning"></i> Quick Questions</h5>
+            <div class="quick-actions">
+                <button class="quick-btn" onclick="askQuick('How many missing values are there?')">
+                    <i class="bi bi-question-circle"></i> Missing values?
+                </button>
+                <button class="quick-btn" onclick="askQuick('Are there any duplicates?')">
+                    <i class="bi bi-files"></i> Duplicates?
+                </button>
+                <button class="quick-btn" onclick="askQuick('Top 5 categories by count')">
+                    <i class="bi bi-bar-chart-steps"></i> Top categories
+                </button>
+                <button class="quick-btn" onclick="askQuick('Give me the statistical summary')">
+                    <i class="bi bi-graph-up"></i> Statistics
+                </button>
+                <button class="quick-btn" onclick="askQuick('Detect outliers')">
+                    <i class="bi bi-exclamation-diamond"></i> Outliers
+                </button>
+                <button class="quick-btn" onclick="askQuick('Suggest data cleaning steps')">
+                    <i class="bi bi-wrench"></i> Cleaning tips
+                </button>
+                <button class="quick-btn" onclick="askQuick('What is the shape of the data?')">
+                    <i class="bi bi-grid"></i> Data shape
+                </button>
+                <button class="quick-btn" onclick="askQuick('Show correlation between columns')">
+                    <i class="bi bi-diagram-3"></i> Correlation
+                </button>
+            </div>
+        </div>
+    </div>
+
+</div>
+{% endblock %}

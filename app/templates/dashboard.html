@@ -1,0 +1,122 @@
+{% extends "base.html" %}
+{% block title %}Dashboard — SheetPulse AI{% endblock %}
+{% block page_title %}<i class="bi bi-speedometer2"></i> Analytics Dashboard{% endblock %}
+
+{% block content %}
+<div class="row g-4">
+
+    <!-- ── KPI Cards ──────────────────────────────────────────────────── -->
+    <div class="col-6 col-md-4 col-xl-2">
+        <div class="kpi-card">
+            <div class="kpi-icon"><i class="bi bi-grid-3x3"></i></div>
+            <div class="kpi-value" id="kpiRows">—</div>
+            <div class="kpi-label">Rows</div>
+        </div>
+    </div>
+    <div class="col-6 col-md-4 col-xl-2">
+        <div class="kpi-card">
+            <div class="kpi-icon"><i class="bi bi-layout-three-columns"></i></div>
+            <div class="kpi-value" id="kpiCols">—</div>
+            <div class="kpi-label">Columns</div>
+        </div>
+    </div>
+    <div class="col-6 col-md-4 col-xl-2">
+        <div class="kpi-card kpi-warning">
+            <div class="kpi-icon"><i class="bi bi-exclamation-triangle"></i></div>
+            <div class="kpi-value" id="kpiNulls">—</div>
+            <div class="kpi-label">Missing Cells</div>
+        </div>
+    </div>
+    <div class="col-6 col-md-4 col-xl-2">
+        <div class="kpi-card">
+            <div class="kpi-icon"><i class="bi bi-files"></i></div>
+            <div class="kpi-value" id="kpiDupes">—</div>
+            <div class="kpi-label">Duplicates</div>
+        </div>
+    </div>
+    <div class="col-6 col-md-4 col-xl-2">
+        <div class="kpi-card">
+            <div class="kpi-icon"><i class="bi bi-123"></i></div>
+            <div class="kpi-value" id="kpiNumeric">—</div>
+            <div class="kpi-label">Numeric Cols</div>
+        </div>
+    </div>
+    <div class="col-6 col-md-4 col-xl-2">
+        <div class="kpi-card">
+            <div class="kpi-icon"><i class="bi bi-tags"></i></div>
+            <div class="kpi-value" id="kpiCateg">—</div>
+            <div class="kpi-label">Category Cols</div>
+        </div>
+    </div>
+
+    <!-- ── Data Cleaning ──────────────────────────────────────────────── -->
+    <div class="col-lg-4">
+        <div class="glass-card">
+            <h5 class="card-heading"><i class="bi bi-wrench"></i> Data Cleaning</h5>
+            <div class="mb-2">
+                <div class="form-check form-switch">
+                    <input class="form-check-input" type="checkbox" id="removeDuplicates">
+                    <label class="form-check-label">Remove Duplicates</label>
+                </div>
+            </div>
+            <div class="mb-2">
+                <label class="form-label small">Handle Missing Values</label>
+                <select class="form-select form-select-sm" id="fillStrategy">
+                    <option value="">None</option>
+                    <option value="mean">Fill with Mean</option>
+                    <option value="median">Fill with Median</option>
+                    <option value="mode">Fill with Mode</option>
+                    <option value="drop">Drop Rows with Nulls</option>
+                </select>
+            </div>
+            <button class="btn btn-pulse btn-sm mt-2" onclick="cleanData()">
+                <i class="bi bi-stars"></i> Clean Data
+            </button>
+            <div id="cleanMessage" class="mt-2 small"></div>
+        </div>
+    </div>
+
+    <!-- ── AI Insights ────────────────────────────────────────────────── -->
+    <div class="col-lg-8">
+        <div class="glass-card">
+            <div class="d-flex justify-content-between align-items-center mb-3">
+                <h5 class="card-heading mb-0"><i class="bi bi-robot"></i> AI Insights</h5>
+                <button class="btn btn-pulse btn-sm" onclick="generateInsights()">
+                    <i class="bi bi-lightbulb"></i> Generate Insights
+                </button>
+            </div>
+            <div id="insightsContent" class="insights-content">
+                <p class="text-muted">Click "Generate Insights" to analyse your data with AI.</p>
+            </div>
+            <div id="insightsSource" class="mt-2 small text-muted"></div>
+        </div>
+    </div>
+
+    <!-- ── Charts Section ─────────────────────────────────────────────── -->
+    <div class="col-12">
+        <div class="glass-card">
+            <div class="d-flex justify-content-between align-items-center mb-3">
+                <h5 class="card-heading mb-0"><i class="bi bi-bar-chart-line"></i> Charts</h5>
+                <button class="btn btn-outline-secondary btn-sm" onclick="loadCharts()">
+                    <i class="bi bi-arrow-clockwise"></i> Refresh Charts
+                </button>
+            </div>
+            <div class="row g-3" id="chartsContainer">
+                <p class="text-muted" id="chartsPlaceholder">Charts will appear here after you connect data and click
+                    Refresh.</p>
+            </div>
+        </div>
+    </div>
+
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+    // Auto-load stats and charts when dashboard opens
+    document.addEventListener('DOMContentLoaded', () => {
+        loadStats();
+        loadCharts();
+    });
+</script>
+{% endblock %}
